@@ -36,5 +36,13 @@ export function validateApiToken(req: IncomingMessage, apiToken: string | undefi
  * Determine which transport to use based on environment.
  */
 export function shouldUseHttpTransport(): boolean {
-  return process.env.MCP_TRANSPORT === 'http' || process.env.PORT !== undefined;
+  // If MCP_TRANSPORT is explicitly set, respect it
+  if (process.env.MCP_TRANSPORT === 'stdio') {
+    return false;
+  }
+  if (process.env.MCP_TRANSPORT === 'http') {
+    return true;
+  }
+  // Otherwise, use PORT as a signal for HTTP transport
+  return process.env.PORT !== undefined;
 }
